@@ -1,0 +1,29 @@
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(4, 25%);
+}
+
+
+.blue {
+    width: 250px;
+    height: 250px;
+    background-color: blue;
+}
+
+.red {
+    width: 250px;
+    height: 250px;    
+    background-color: red;
+}
+
+.purple {
+    width: 250px;
+    height: 250px;
+    background-color: purple;
+}
+
+.yellow {
+    width: 250px;
+    height: 250px;
+    background-color: yellow;
+}
