@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clothes</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 28px 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+        }
+
+        .section {
+            width: min(100%, 960px);
+            margin: 0 auto;
+            padding: 22px 12%;
+            border: 2px solid #293d98;
+        }
+
+        h1 {
+            margin: 8px 0 28px;
+            color: #111;
+            font-size: 46px;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .field {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            align-items: center;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .field label {
+            font-size: 18px;
+        }
+
+        .field input {
+            width: 100%;
+            min-height: 44px;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font: inherit;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: 0;
+            border-radius: 5px;
+            background: #343a40;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #23272b;
+        }
+
+        #message {
+            min-height: 20px;
+            margin: 0 0 10px;
+            color: #b42318;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        thead {
+            background: #343a40;
+            color: #fff;
+        }
+
+        tfoot th,
+        tfoot td {
+            font-weight: 400;
+        }
+
+        #total {
+            font-weight: 700;
+        }
+
+        @media (max-width: 620px) {
+            .section {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .field {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+    </style>
+    <script src="bai3.js" defer></script>
+</head>
+<body>
+    <main class="section">
+        <h1>Clothes</h1>
+
+        <form id="frm" novalidate>
+            <div class="field">
+                <label for="pname">Product Name</label>
+                <input type="text" name="pname" id="pname" autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="qty">Product Quantity</label>
+                <input type="number" name="qty" id="qty" min="1" step="1">
+            </div>
+            <div class="field">
+                <label for="pri">Product Price</label>
+                <input type="number" name="pri" id="pri" min="0" step="any">
+            </div>
+            <div class="actions">
+                <button type="submit">Add</button>
+                <button type="reset">Cancel</button>
+            </div>
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <div class="table-wrap">
+            <table id="tb">
+                <thead id="thead">
+                    <tr>
+                        <th scope="col">No</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Sub Total</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row" colspan="4">Total</th>
+                        <td id="total">0</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
