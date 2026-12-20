@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bảng điểm của em</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 32px 18px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+        }
+
+        .container {
+            width: min(100%, 1010px);
+            margin: 0 auto;
+            padding: 8px 50px 0;
+            border: 2px solid #f04444;
+            background: #aaa;
+        }
+
+        h1 {
+            margin: 0 0 20px;
+            color: #3973c6;
+            font-size: 46px;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .field {
+            display: grid;
+            grid-template-columns: 165px minmax(0, 1fr);
+            align-items: center;
+            gap: 0;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+
+        .field input {
+            width: 100%;
+            min-height: 56px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            font: inherit;
+        }
+
+        .year-field select {
+            width: 100px;
+            min-height: 40px;
+            padding: 4px 8px;
+            color: #e33;
+            font: inherit;
+        }
+
+        #result {
+            background: #f3f2e9;
+        }
+
+        #display {
+            min-height: 64px;
+            margin: 24px 0 44px;
+            color: #f33;
+            font-size: 54px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 70px;
+            padding-bottom: 0;
+        }
+
+        .actions button {
+            min-width: 90px;
+            padding: 8px 14px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px 18px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .field {
+                grid-template-columns: 1fr;
+                gap: 6px;
+                font-size: 20px;
+            }
+
+            #display {
+                font-size: 38px;
+            }
+
+            .actions {
+                gap: 24px;
+            }
+        }
+    </style>
+    <script src="bangdiem.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1>BANG DIEM CUA EM</h1>
+
+        <label class="field" for="text_1">
+            <span>Semester1:</span>
+            <input type="number" id="text_1" name="semester1" min="0" max="10" step="any">
+        </label>
+
+        <label class="field" for="text_2">
+            <span>Semester2:</span>
+            <input type="number" id="text_2" name="semester2" min="0" max="10" step="any">
+        </label>
+
+        <label class="field year-field" for="select">
+            <span>Year:</span>
+            <select id="select" name="year">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+            </select>
+        </label>
+
+        <label class="field" for="result">
+            <span>Summarise:</span>
+            <input type="text" id="result" name="result" readonly>
+        </label>
+
+        <p id="display" role="status" aria-live="polite"></p>
+
+        <div class="actions">
+            <button type="button" id="ok">OK</button>
+            <button type="button" id="cancel">Cancel</button>
+        </div>
+    </main>
+</body>
+</html>
