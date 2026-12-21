@@ -1,60 +1,66 @@
-const form = document.getElementById("frm");
-const productNameInput = document.getElementById("pname");
-const quantityInput = document.getElementById("qty");
-const priceInput = document.getElementById("pri");
-const tableBody = document.getElementById("tbody");
-const totalCell = document.getElementById("total");
-const message = document.getElementById("message");
+var id = 0;
+function add() {
+    id++;
 
-let itemCount = 0;
-let total = 0;
+    var pname = frm.pname.value;
+    var qty = frm.qty.value;
+    var price = frm.pri.value;
+    var sub = qty * price;
+    var row = "<tr>";
+    row += "<td>" + id + "</td>";
+    row += "<td>" + pname + "</td>";
+    row += "<td>" + qty + "</td>";
+    row += "<td>" + price + "</td>";
+    row += "<td>" + sub + "</td>";
+    row += "</tr>";
 
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
+    var total = document.getElementById("total").innerHTML;
 
-    const productName = productNameInput.value.trim();
-    const quantity = Number(quantityInput.value);
-    const price = Number(priceInput.value);
+    total = parseInt(total) + parseInt(sub);
 
-    if (
-        productName === "" ||
-        quantityInput.value === "" ||
-        priceInput.value === "" ||
-        !Number.isFinite(quantity) ||
-        !Number.isInteger(quantity) ||
-        quantity < 1 ||
-        !Number.isFinite(price) ||
-        price < 0
-    ) {
-        message.textContent = "Enter a product name, a positive whole quantity, and a valid price.";
-        return;
-    }
+    var row_total = "<tr>";
+    row_total += "<td>Total</td>";
+    row_total += "<td></td>";
+    row_total += "<td></td>";
+    row_total += "<td></td>";
+    row_total += "<td id='total'>" + total + "</td>";
+    row_total += "</tr>";
 
-    const subtotal = quantity * price;
-    if (!Number.isFinite(subtotal)) {
-        message.textContent = "The subtotal is too large to calculate.";
-        return;
-    }
+    document.getElementById("thead").innerHTML += row;
+    document.getElementById("tbody").innerHTML = row_total;
+}
 
-    itemCount += 1;
-    total += subtotal;
+function add() {
+    var pname = document.getElementById("pname").value.trim();
+    var qty = document.getElementById("qty").value.trim();
+    var price = document.getElementById("pri").value.trim();
+    var quantity = Number(qty);
+    var unitPrice = Number(price);
 
-    const row = document.createElement("tr");
-    const values = [itemCount, productName, quantity, price, subtotal];
+    var sub = quantity * unitPrice;
+    var totalCell = document.getElementById("total");
+    var newTotal = Number(totalCell.textContent) + sub;
+
+    id++;
+
+    var row = document.createElement("tr");
+    var values = [id, pname, quantity, unitPrice, sub];
 
     values.forEach(function (value) {
-        const cell = document.createElement("td");
+        var cell = document.createElement("td");
         cell.textContent = String(value);
         row.appendChild(cell);
     });
 
-    tableBody.appendChild(row);
-    totalCell.textContent = String(total);
-    message.textContent = "";
-    form.reset();
-    productNameInput.focus();
-});
+    var tableBody = document.getElementById("tbody");
+    var totalRow = document.getElementById("totalrow");
+    tableBody.insertBefore(row, totalRow);
+    totalCell.textContent = String(newTotal);
+    document.getElementById("frm").reset();
+    document.getElementById("pname").focus();
+}
 
-form.addEventListener("reset", function () {
-    message.textContent = "";
-});
+function cancel() {
+    document.getElementById("frm").reset();
+    document.getElementById("pname").focus();
+}

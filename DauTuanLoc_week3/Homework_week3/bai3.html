@@ -3,55 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Clothes</title>
+    <title>New Product</title>
     <link rel="stylesheet" href="bai3.css">
     <script src="bai3.js" defer></script>
 </head>
 <body>
-    <main class="section">
-        <h1>Clothes</h1>
-
-        <form id="frm" novalidate>
-            <div class="field">
+    <h1>New Product</h1>
+    <hr>
+    <div class="section">
+        <form id="frm">
+            <p class="field">
                 <label for="pname">Product Name</label>
                 <input type="text" name="pname" id="pname" autocomplete="off">
-            </div>
-            <div class="field">
+            </p>
+            <p class="field">
                 <label for="qty">Product Quantity</label>
-                <input type="number" name="qty" id="qty" min="1" step="1">
-            </div>
-            <div class="field">
+                <input type="text" name="qty" id="qty">
+            </p>
+            <p class="field">
                 <label for="pri">Product Price</label>
-                <input type="number" name="pri" id="pri" min="0" step="any">
-            </div>
-            <div class="actions">
-                <button type="submit">Add</button>
-                <button type="reset">Cancel</button>
-            </div>
+                <input type="text" name="pri" id="pri">
+            </p>
+            <p class="actions">
+                <button type="button" onclick="add()">Add</button>
+                <button type="button" onclick="cancel()">Cancel</button>
+            </p>
         </form>
-
-        <p id="message" role="status" aria-live="polite"></p>
 
         <div class="table-wrap">
             <table id="tb">
                 <thead id="thead">
                     <tr>
                         <th scope="col">No</th>
-                        <th scope="col">Product</th>
+                        <th scope="col">Name</th>
                         <th scope="col">Quantity</th>
                         <th scope="col">Price</th>
-                        <th scope="col">Sub Total</th>
+                        <th scope="col">Subtotal</th>
                     </tr>
                 </thead>
-                <tbody id="tbody"></tbody>
-                <tfoot>
-                    <tr>
-                        <th scope="row" colspan="4">Total</th>
+                <tbody id="tbody">
+                    <tr id="totalrow">
+                        <td>Total</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
                         <td id="total">0</td>
                     </tr>
-                </tfoot>
+                </tbody>
             </table>
         </div>
-    </main>
+    </div>
 </body>
 </html>
