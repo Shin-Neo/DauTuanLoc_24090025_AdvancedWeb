@@ -1,0 +1,92 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+}
+
+.section {
+    width: min(100%, 960px);
+    margin: 0 auto;
+    padding: 22px 12%;
+    border: 2px solid #293d98;
+}
+
+h1 {
+    margin: 8px 0 28px;
+    color: #111;
+    font-size: 46px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.field {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.field label {
+    font-size: 18px;
+}
+
+.field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+button {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 5px;
+    background: #343a40;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+thead {
+    background: #343a40;
+    color: #fff;
+}
+
+tfoot th,
+tfoot td {
+    font-weight: 400;
+}
+
+#total {
+    font-weight: 700;
+}
