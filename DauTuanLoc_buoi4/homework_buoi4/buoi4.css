@@ -1,0 +1,65 @@
+:root {
+  --red: #dc3545;
+  --wine: #a02828;
+}
+
+html { scroll-behavior: smooth; }
+
+.shop-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #212529;
+  font-size: 1.25rem;
+}
+
+.brand:hover { color: var(--wine); text-decoration: none; }
+
+/* Khung tròn chỉ hiện phần logo trong image.png */
+.brand .logo {
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.brand .logo img {
+  display: block;
+  width: 231px;
+  max-width: none;
+  margin: -29px 0 0 -67px;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 24px; }
+nav a { color: #6c757d; }
+nav a:hover { color: var(--wine); }
+nav a.active { color: var(--wine); font-weight: bold; text-decoration: underline; }
+
+.search { display: flex; gap: 8px; margin: 0; }
+.search .btn { white-space: nowrap; }
+
+h1 {
+  margin: 32px 0 24px;
+  text-align: center;
+  color: var(--wine);
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+}
+
+.card { height: 100%; }
+.card-img-top { height: 400px; object-fit: cover; }
+.card-body { display: flex; flex-direction: column; }
+.card-title { font-size: 1.05rem; }
+.old-price { margin-left: 16px; color: #6c757d; }
+.card-body .btn { align-self: flex-start; margin-top: auto; }
+
+footer { padding: 24px; color: #6c757d; }
