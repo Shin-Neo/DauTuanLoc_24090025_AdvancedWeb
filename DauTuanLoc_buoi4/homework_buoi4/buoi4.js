@@ -26,7 +26,7 @@ function createCard(product) {
         <div class="card-body">
           <h5 class="card-title">${product.name}${product.code ? " - " + product.code : ""}</h5>
           <p class="card-text">${product.price} vnđ </p>
-          <button class="btn btn-danger" onclick="oder()">Đặt Mua</button>
+          <button class="btn btn-danger" onclick="order()">Đặt Mua</button>
         </div>
       </div>
     </div>`;
@@ -51,6 +51,6 @@ function searchProducts(event) {
   render("woment", woment.filter(match));
 }
 
-function oder() {
+function order() {
   alert("Thank you for your order!");
 }
