@@ -1,4 +1,3 @@
-// Hai mảng chứa các đối tượng sản phẩm (oldPrice là giá gốc minh họa)
 var man = [
   { id: 1, name: "The Cosmo (Đen) Quần short khaki", price: "250.000",
     image: "anh0.png" },
@@ -19,20 +18,11 @@ var woment = [
     image: "anh7.png" }
 ];
 
-// Ảnh thay thế khi link ảnh bị hỏng
-var noImage = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400">' +
-  '<rect width="100%" height="100%" fill="#eee"/>' +
-  '<text x="150" y="200" text-anchor="middle" fill="#888">Không tải được ảnh</text></svg>'
-);
-
-// Tạo HTML cho 1 sản phẩm
 function createCard(product) {
   return `
     <div class="col-12 col-sm-6 col-lg-3 mb-4">
       <div class="card">
         <img src="${product.image}" class="card-img-top" alt="${product.name}"
-             onerror="this.onerror=null; this.src=noImage;">
         <div class="card-body">
           <h5 class="card-title">${product.name}${product.code ? " - " + product.code : ""}</h5>
           <p class="card-text">${product.price} vnđ </p>
@@ -42,7 +32,6 @@ function createCard(product) {
     </div>`;
 }
 
-// Hiển thị danh sách vào thẻ có id tương ứng
 function render(id, list) {
   document.getElementById(id).innerHTML = list.length
     ? list.map(createCard).join("")
